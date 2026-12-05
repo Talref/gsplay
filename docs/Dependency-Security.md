@@ -1,5 +1,36 @@
 # Dependency security maintenance
 
+## December 5, 2026 review
+
+Mongoose is updated from `8.24.8` to `8.24.12`, with the minimum dependency
+requirement raised accordingly. This includes the `8.24.10` fixes for
+[filter sanitization bypass](https://github.com/advisories/GHSA-25v4-hrwm-qj9f)
+and [projection field disclosure](https://github.com/advisories/GHSA-xfcm-rmv3-crmq).
+Mongoose is installed by the production deployment, so deploy this dependency
+patch. No schema migration or environment change is required.
+
+The reviewed application queries use server-defined projections and filters;
+no attacker-controlled projection or arbitrary filter-key path was identified.
+Login validates string credentials and verifies the password with bcrypt rather
+than relying on query sanitization. Package presence therefore does not establish
+that these vulnerabilities are exploitable through the current application.
+
+The current frontend audit has no findings. Backend development-only findings are
+[glob ignore bypass](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g)
+through Jest's `test-exclude` dependency (`glob@7.2.3`) and
+[minimatch matcher-cache poisoning](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+in the existing `11.0.8` overrides. These packages are omitted by the backend
+production install; frontend deployment publishes only its compiled bundle.
+Keep their remediation separate from the production Mongoose patch. The older
+glob exclusion described below applies to the November advisories only.
+
+This review uses fresh npm lockfile audits. The exact open Dependabot alert list
+could not be read because GitHub CLI authentication failed. The production
+baseline is assumed to match this checkout before the patch, as confirmed by the
+operator; it therefore includes the affected `mongoose@8.24.8`. The November
+deepmerge note below is historical; the December audit no longer reports that
+advisory.
+
 ## November 2026 review
 
 Mongoose is required at `^8.24.8` to include the fixes for Dependabot alerts
