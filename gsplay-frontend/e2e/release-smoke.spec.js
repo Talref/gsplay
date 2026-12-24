@@ -68,8 +68,8 @@ test('Heroic import sends only a file and shows actionable validation errors', a
       response.url().endsWith('/api/v2/me/imports') && response.request().method() === 'POST'
   )
   await page.getByRole('button', { name: 'Manda in coda' }).click()
-  expect(await page.evaluate(() => window.heroicUploadFields)).toEqual(['file'])
   const response = await accepted
+  expect(await page.evaluate(() => window.heroicUploadFields)).toEqual(['file'])
   expect(response.status()).toBe(202)
   expect((await response.json()).job.provider).toBe('epic')
   await expect(page.getByText('Coda fatta: 1 giochi ar macero.')).toBeVisible()
