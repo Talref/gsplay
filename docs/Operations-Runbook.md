@@ -4,6 +4,8 @@ This runbook operates the current GSPlay API, worker, frontend release, and supp
 
 This guide covers the ongoing Arch Linux production setup: checkout at `~/s/gsplay`, runtime at `/srv/gsplay`, Caddy at `gsplay.daje.cc`, systemd services, and MongoDB.
 
+The deployment host needs Node.js 22.22.0 or newer to build the frontend and run the backend.
+
 ## One-time host setup
 
 ```bash
