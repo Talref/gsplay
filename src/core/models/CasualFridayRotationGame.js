@@ -74,7 +74,7 @@ const casualFridayRotationGameSchema = new mongoose.Schema(
   },
   { timestamps: true, collection: 'casual_friday_rotation_games_v2' }
 );
-casualFridayRotationGameSchema.pre('validate', function validate(next) {
+casualFridayRotationGameSchema.pre('validate', function validate() {
   if (this.playerCountMax < this.playerCountMin)
     this.invalidate('playerCountMax', 'must be at least playerCountMin');
   if (
@@ -85,7 +85,6 @@ casualFridayRotationGameSchema.pre('validate', function validate(next) {
       'acquisitionUrl',
       'is required for externally acquired games and must use HTTPS'
     );
-  next();
 });
 casualFridayRotationGameSchema.index(
   { canonicalGameId: 1 },

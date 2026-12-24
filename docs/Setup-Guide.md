@@ -4,7 +4,7 @@ This guide sets up the current GSPlay web, API, worker, and GSbot components of 
 
 ## Local environment
 
-Requirements: Node.js 18 or newer, npm, MongoDB, and Git.
+Requirements: Node.js 22.22.0 or newer, npm, MongoDB, and Git.
 
 ```bash
 git clone https://github.com/Talref/gsplay.git

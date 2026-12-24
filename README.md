@@ -15,7 +15,7 @@ This repository contains the technical stack for the Giocatori Stanchi community
 
 ## Local development
 
-Prerequisites: Node.js 18 or newer, npm, and MongoDB. Copy `.env.example` to `.env`, create two independent 32+-character JWT secrets, and keep `.env` untracked.
+Prerequisites: Node.js 22.22.0 or newer, npm, and MongoDB. Copy `.env.example` to `.env`, create two independent 32+-character JWT secrets, and keep `.env` untracked.
 
 ```bash
 npm ci

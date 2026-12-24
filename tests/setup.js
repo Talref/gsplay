@@ -3,6 +3,7 @@
  * Global test configuration and utilities
  */
 
+const os = require('node:os');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const mongoose = require('mongoose');
 
@@ -45,8 +46,8 @@ beforeAll(async () => {
   // Override the MONGO_URI for tests
   process.env.MONGO_URI = mongoUri;
 
-  // Connect to the in-memory database
-  await mongoose.connect(mongoUri);
+  // Supply the OS adapter explicitly because Jest's VM cannot load it via dynamic import (NODE-7832).
+  await mongoose.connect(mongoUri, { runtimeAdapters: { os } });
 }, 60000);
 
 // Restore console and cleanup after tests
